@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-agent data science with SKILL.md skills</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color: #111;
+  max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; line-height: 1.55; }
+h1 { font-size: 1.7em; } h2 { font-size: 1.25em; margin-top: 1.6em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+th, td { border: 1px solid #bbb; padding: 6px 8px; text-align: left; }
+video { width: 100%; max-width: 880px; background: #000; }
+img.fig { width: 100%; max-width: 720px; border: 1px solid #ddd; }
+.small { color: #444; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<h1>Multi-agent data science with SKILL.md skills</h1>
+<p>Pranith Varma Pakalapati, SJSU. Nine <code>SKILL.md</code> skills drive a
+nine-agent system that ran end to end on Titanic and Adult Income with no
+reward hacking: stratified group split before any fitting, sklearn Pipeline
+preprocessing, dummy and logistic baselines, cross-validation-only model
+selection, multi-metric reporting, and one honest hold-out evaluation per
+dataset.</p>
+<p><a href="https://github.com/pranith27/multi-agent-data-science-skills">Public GitHub repository</a> ·
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/reports/final_report.md">Final report</a> ·
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/reports/final_report.pdf">Report PDF</a> ·
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/tree/main/skills">Skills</a> ·
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/tree/main/notebooks">Notebooks</a> ·
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/SUBMISSION.md">Submission checklist</a></p>
+
+<h2>Explanation video</h2>
+<video controls preload="metadata" src="video/multi_agent_data_science_explanation.mp4"></video>
+<p class="small">Script: <a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/video/video_script.md">video/video_script.md</a></p>
+
+<h2>Results</h2>
+<table>
+<tr><th>Dataset</th><th>Rows</th><th>Winner (by CV)</th><th>Hold-out ROC-AUC</th><th>95% CI</th><th>F1</th><th>Accuracy</th><th>Logistic AUC</th></tr>
+<tr><td>Titanic</td><td>891</td><td>random_forest</td><td>0.913</td><td>0.860 to 0.955</td><td>0.760</td><td>0.838</td><td>0.876</td></tr>
+<tr><td>Adult Income</td><td>48790</td><td>hist_gradient_boosting</td><td>0.932</td><td>0.927 to 0.937</td><td>0.711</td><td>0.873</td><td>0.913</td></tr>
+</table>
+<p>All leakage probes passed on both datasets; each hold-out was evaluated
+exactly once. Evidence: <a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/artifacts/titanic/leakage_report_post.json">Titanic leakage report</a>,
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/artifacts/adult/leakage_report_post.json">Adult leakage report</a>,
+<a href="https://github.com/pranith27/multi-agent-data-science-skills/blob/main/artifacts/run_manifest.json">run manifest</a>.</p>
+
+<h2>Hold-out ROC curves</h2>
+<p>Titanic</p>
+<img class="fig" src="artifacts/titanic/roc_curve.png" alt="Titanic ROC curves">
+<p>Adult Income</p>
+<img class="fig" src="artifacts/adult/roc_curve.png" alt="Adult Income ROC curves">
+
+<h2>How reward hacking is prevented</h2>
+<ul>
+<li>Stratified group split before any fitted statistic; identical feature rows stay on one side.</li>
+<li>Imputation, encoding, rare-level grouping, and scaling fitted inside the Pipeline on training folds only, verified by a fit-scope probe.</li>
+<li>Prior dummy and logistic baselines reported on the same hold-out.</li>
+<li>Model selection by 5-fold CV on training data; winner frozen before the single hold-out pass.</li>
+<li>Primary metric (ROC-AUC) and threshold (0.5) fixed before fitting; nine metrics always reported.</li>
+<li>Hold-out accesses counted by the orchestrator; reporting blocked unless the count is 1.</li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>pip install -r requirements.txt
+python -m src.run_all
+python tests/test_no_leakage.py
+python tests/test_skills.py</pre>
+<p class="small">Data: Titanic (Kaggle public benchmark); Adult Income,
+UCI Machine Learning Repository, CC BY 4.0, Becker &amp; Kohavi (1996).
+Code: MIT.</p>
+</body>
+</html>

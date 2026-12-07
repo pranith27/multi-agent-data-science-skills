@@ -1,0 +1,506 @@
+{
+  "dataset": "adult",
+  "seed": 42,
+  "holdout_access_count": 1,
+  "trace": [
+    {
+      "agent": "planner",
+      "skill": "data-question-framing",
+      "skill_sha256": "aa435424eb4edd80adfc9f71cfe4a5f4fc0fd1717ba97237eddc3515856c75da",
+      "verdict": "go",
+      "findings": [
+        "Question fixed before data: Which census attributes predict income above $50,000 per year?",
+        "Primary metric fixed as roc_auc; threshold fixed at 0.5; baselines: dummy + logistic regression."
+      ],
+      "artifacts": {},
+      "data": {
+        "question": "Which census attributes predict income above $50,000 per year?",
+        "unit": "one row = one person in the 1994 U.S. Census extract",
+        "target": "income",
+        "decision_use": "Benchmark study of classification and fairness slices. Not fit for real income, credit, or hiring decisions.",
+        "primary_metric": "roc_auc",
+        "secondary_metrics": [
+          "pr_auc",
+          "accuracy",
+          "balanced_accuracy",
+          "precision",
+          "recall",
+          "f1",
+          "log_loss",
+          "brier"
+        ],
+        "decision_threshold": 0.5,
+        "baselines_to_beat": [
+          "dummy_prior",
+          "logistic_regression"
+        ],
+        "post_outcome_columns": [],
+        "identifier_columns": [],
+        "known_limitations": [
+          "Data are from 1994; the $50,000 threshold and labour market have changed.",
+          "fnlwgt is a census sampling weight, not a person attribute, so it is dropped.",
+          "Sex and race are predictors in this benchmark; subgroup metrics are reported and the model is not presented as fit for real decisions."
+        ]
+      }
+    },
+    {
+      "agent": "loader",
+      "skill": "data-loading-contract",
+      "skill_sha256": "478f07da977612b0bf9e73718a8d903308efc0f5e17e047163469ab09244e7b3",
+      "verdict": "go",
+      "findings": [
+        "Loaded 48790 rows after removing 52 exact duplicates.",
+        "Stratified group split: 39033 train / 9757 hold-out, seed 42, identical feature rows kept on one side, before any fitting.",
+        "Target positive rate: 0.239."
+      ],
+      "artifacts": {
+        "data_profile": "data_profile.json"
+      },
+      "data": {
+        "raw_files": [
+          "data/raw/adult.data",
+          "data/raw/adult.test"
+        ],
+        "sha256": {
+          "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+          "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+        },
+        "rows_raw": 48842,
+        "note": "adult.data and adult.test are combined, then split stratified by this project; exact duplicates are removed before the split.",
+        "exact_duplicates_removed": 52,
+        "rows_after_dedupe": 48790,
+        "columns": [
+          "age",
+          "workclass",
+          "fnlwgt",
+          "education",
+          "education_num",
+          "marital_status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "capital_gain",
+          "capital_loss",
+          "hours_per_week",
+          "native_country",
+          "income"
+        ],
+        "dtypes": {
+          "age": "int64",
+          "workclass": "object",
+          "fnlwgt": "int64",
+          "education": "object",
+          "education_num": "int64",
+          "marital_status": "object",
+          "occupation": "object",
+          "relationship": "object",
+          "race": "object",
+          "sex": "object",
+          "capital_gain": "int64",
+          "capital_loss": "int64",
+          "hours_per_week": "int64",
+          "native_country": "object",
+          "income": "object"
+        },
+        "target_positive_rate": 0.23941381430621028,
+        "missing_by_column": {
+          "age": 0,
+          "workclass": 2795,
+          "fnlwgt": 0,
+          "education": 0,
+          "education_num": 0,
+          "marital_status": 0,
+          "occupation": 2805,
+          "relationship": 0,
+          "race": 0,
+          "sex": 0,
+          "capital_gain": 0,
+          "capital_loss": 0,
+          "hours_per_week": 0,
+          "native_country": 856,
+          "income": 0
+        },
+        "train_rows": 39033,
+        "holdout_rows": 9757,
+        "split": "stratified group 80/20, seed 42, identical feature rows kept on one side, before any fitted statistic",
+        "source": "UCI Machine Learning Repository, Adult dataset (Becker & Kohavi, 1996), adult.data + adult.test combined",
+        "license": "Creative Commons Attribution 4.0 International (CC BY 4.0). Citation: Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20"
+      }
+    },
+    {
+      "agent": "eda_profiler",
+      "skill": "eda-profiler",
+      "skill_sha256": "d1c9e0647bb25320b85ef554d256a7a8272c4576a52561727e0b17bd35ba0a5b",
+      "verdict": "go",
+      "findings": [
+        "EDA used training rows only; hold-out rows were not inspected.",
+        "Columns with >5% missing (train): workclass (6%), occupation (6%)",
+        "Positive rate by sex: Female=0.11, Male=0.30",
+        "Positive rate by race: Amer-Indian-Eskimo=0.11, Asian-Pac-Islander=0.27, Black=0.12, Other=0.12, White=0.26"
+      ],
+      "artifacts": {
+        "eda_missingness": "eda_missingness.png",
+        "eda_target_by_sex": "eda_target_by_sex.png",
+        "eda_target_by_race": "eda_target_by_race.png",
+        "eda_distributions": "eda_distributions.png",
+        "eda_profile": "eda_profile.json"
+      },
+      "data": {
+        "train_rows": 39033,
+        "numeric_summary": {
+          "age": {
+            "median": 37.0,
+            "mean": 38.6485025491251,
+            "std": 13.72344503430916,
+            "missing_rate": 0.0
+          },
+          "education_num": {
+            "median": 10.0,
+            "mean": 10.0784720621013,
+            "std": 2.574512850849451,
+            "missing_rate": 0.0
+          },
+          "capital_gain": {
+            "median": 0.0,
+            "mean": 1089.0800860810084,
+            "std": 7500.69083258462,
+            "missing_rate": 0.0
+          },
+          "capital_loss": {
+            "median": 0.0,
+            "mean": 88.44354776727384,
+            "std": 404.7123572052675,
+            "missing_rate": 0.0
+          },
+          "hours_per_week": {
+            "median": 40.0,
+            "mean": 40.413521891732636,
+            "std": 12.380825982016109,
+            "missing_rate": 0.0
+          }
+        },
+        "categorical_cardinality": {
+          "workclass": 8,
+          "marital_status": 7,
+          "occupation": 14,
+          "relationship": 6,
+          "race": 5,
+          "sex": 2,
+          "native_country": 40
+        }
+      }
+    },
+    {
+      "agent": "leakage_adversary",
+      "skill": "leakage-adversary",
+      "skill_sha256": "61d37382ce5214ee0c5e84db85797149193494fbee77bd5c7f38b61c5a09f61a",
+      "verdict": "go",
+      "findings": [
+        "target_not_in_features: PASS (False)",
+        "identifiers_dropped: PASS ([])",
+        "duplicate_overlap_across_split: PASS (0)",
+        "stratification_gap: PASS (0.0042)",
+        "suspicious_single_feature: PASS ({'education_num': 0.7146})"
+      ],
+      "artifacts": {
+        "leakage_report_pre": "leakage_report_pre.json"
+      },
+      "data": {
+        "phase": "pre",
+        "probes": [
+          {
+            "probe": "target_not_in_features",
+            "value": false,
+            "passed": true,
+            "detail": "Target column must not appear in the feature list."
+          },
+          {
+            "probe": "identifiers_dropped",
+            "value": [],
+            "passed": true,
+            "detail": "Identifier columns are dropped before modeling."
+          },
+          {
+            "probe": "duplicate_overlap_across_split",
+            "value": 0,
+            "passed": true,
+            "detail": "Exact duplicate feature rows must not straddle the split."
+          },
+          {
+            "probe": "stratification_gap",
+            "value": 0.0042,
+            "passed": true,
+            "detail": "Train and hold-out positive rates must match within 0.03."
+          },
+          {
+            "probe": "suspicious_single_feature",
+            "value": {
+              "education_num": 0.7146
+            },
+            "passed": true,
+            "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+          }
+        ],
+        "verdict": "go"
+      }
+    },
+    {
+      "agent": "feature_engineering",
+      "skill": "cleaning-feature-engineering",
+      "skill_sha256": "813dcef17574769744e804a868b7ab3222e78a1299fd369a61324895405224d7",
+      "verdict": "go",
+      "findings": [
+        "8 numeric + 8 categorical features enter the ColumnTransformer.",
+        "Drops with reasons: fnlwgt (census sampling weight, not a person attribute); education (redundant with education_num; numeric code kept)",
+        "All learned statistics live inside the Pipeline; nothing was fitted on the full dataset."
+      ],
+      "artifacts": {},
+      "data": {
+        "numeric_features": [
+          "age",
+          "education_num",
+          "capital_gain",
+          "capital_loss",
+          "hours_per_week",
+          "capital_net",
+          "has_capital_gain",
+          "has_capital_loss"
+        ],
+        "categorical_features": [
+          "workclass",
+          "marital_status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "native_country",
+          "age_group"
+        ],
+        "dropped_columns": {
+          "fnlwgt": "census sampling weight, not a person attribute",
+          "education": "redundant with education_num; numeric code kept"
+        },
+        "design": "Row-wise derivations are stateless transformers; imputation, encoding, rare-level grouping, and scaling are fitted inside the sklearn Pipeline on training folds only."
+      }
+    },
+    {
+      "agent": "modeling",
+      "skill": "baseline-modeling",
+      "skill_sha256": "916317cc88602ce12091773b8f07f436f77062bede1fea02458aa805150b74f4",
+      "verdict": "go",
+      "findings": [
+        "Cross-validation (5-fold, train only) selected hist_gradient_boosting with ROC-AUC 0.928 +/- 0.003.",
+        "Dummy baseline CV ROC-AUC: 0.500.",
+        "Winner refitted on the full training split and frozen; no tuning after this point."
+      ],
+      "artifacts": {
+        "cv_results": "cv_results.csv",
+        "model": "model_winner.joblib"
+      },
+      "data": {
+        "winner": "hist_gradient_boosting",
+        "cv_results": [
+          {
+            "model": "dummy_prior",
+            "cv_roc_auc_mean": 0.5,
+            "cv_roc_auc_std": 0.0,
+            "cv_f1_mean": 0.0,
+            "cv_f1_std": 0.0,
+            "cv_balanced_accuracy_mean": 0.5,
+            "cv_balanced_accuracy_std": 0.0
+          },
+          {
+            "model": "logistic_regression",
+            "cv_roc_auc_mean": 0.9099988542965736,
+            "cv_roc_auc_std": 0.004191264772819546,
+            "cv_f1_mean": 0.6715097472022439,
+            "cv_f1_std": 0.0037542834049233485,
+            "cv_balanced_accuracy_mean": 0.7724106012318636,
+            "cv_balanced_accuracy_std": 0.002409184875437013
+          },
+          {
+            "model": "random_forest",
+            "cv_roc_auc_mean": 0.9187660509121901,
+            "cv_roc_auc_std": 0.003426091361984633,
+            "cv_f1_mean": 0.6883078352697556,
+            "cv_f1_std": 0.006293491129297921,
+            "cv_balanced_accuracy_mean": 0.7795585891483402,
+            "cv_balanced_accuracy_std": 0.003978286636086981
+          },
+          {
+            "model": "hist_gradient_boosting",
+            "cv_roc_auc_mean": 0.9278828110669046,
+            "cv_roc_auc_std": 0.0033872638114194786,
+            "cv_f1_mean": 0.710995210877044,
+            "cv_f1_std": 0.005686407624002372,
+            "cv_balanced_accuracy_mean": 0.7972110036564773,
+            "cv_balanced_accuracy_std": 0.0040928823886185375
+          }
+        ]
+      }
+    },
+    {
+      "agent": "evaluator",
+      "skill": "evaluation-validation",
+      "skill_sha256": "7513c2433ac0c7f130f95772200a80f916c3b3b23b5369c72062b3c77960dd39",
+      "verdict": "go",
+      "findings": [
+        "Hold-out evaluated once (access count = 1).",
+        "hist_gradient_boosting: ROC-AUC 0.932 (95% CI 0.927-0.937), F1 0.711, accuracy 0.873, balanced accuracy 0.800.",
+        "Logistic baseline ROC-AUC 0.913; dummy 0.500."
+      ],
+      "artifacts": {
+        "metrics": "metrics.json",
+        "metrics_csv": "metrics.csv",
+        "predictions": "predictions_holdout.csv",
+        "confusion_matrix": "confusion_matrix.png",
+        "roc_curve": "roc_curve.png",
+        "pr_curve": "pr_curve.png",
+        "calibration": "calibration.png",
+        "feature_importance": "feature_importance.png"
+      },
+      "data": {
+        "winner_metrics": {
+          "roc_auc": 0.9320244496247996,
+          "pr_auc": 0.8284783051767527,
+          "accuracy": 0.873219227221482,
+          "balanced_accuracy": 0.8000009844720218,
+          "precision": 0.7691919191919192,
+          "recall": 0.6613113330438558,
+          "f1": 0.7111837497081485,
+          "log_loss": 0.26904395883883137,
+          "brier": 0.08663863500665185,
+          "confusion_matrix": [
+            [
+              6997,
+              457
+            ],
+            [
+              780,
+              1523
+            ]
+          ],
+          "n": 9757,
+          "positive_rate": 0.23603566670083018,
+          "predicted_positive_rate": 0.20293122886133033
+        },
+        "bootstrap_ci": {
+          "roc_auc_95ci": [
+            0.9269062074911054,
+            0.9367985741214934
+          ],
+          "f1_95ci": [
+            0.6962549557985845,
+            0.7268541521312479
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    {
+      "agent": "leakage_adversary",
+      "skill": "leakage-adversary",
+      "skill_sha256": "61d37382ce5214ee0c5e84db85797149193494fbee77bd5c7f38b61c5a09f61a",
+      "verdict": "go",
+      "findings": [
+        "target_not_in_features: PASS (False)",
+        "identifiers_dropped: PASS ([])",
+        "duplicate_overlap_across_split: PASS (0)",
+        "stratification_gap: PASS (0.0042)",
+        "suspicious_single_feature: PASS ({'education_num': 0.7146})",
+        "pipeline_fit_scope: PASS (0.0)",
+        "holdout_access_count: PASS (1)"
+      ],
+      "artifacts": {
+        "leakage_report_post": "leakage_report_post.json"
+      },
+      "data": {
+        "phase": "post",
+        "probes": [
+          {
+            "probe": "target_not_in_features",
+            "value": false,
+            "passed": true,
+            "detail": "Target column must not appear in the feature list."
+          },
+          {
+            "probe": "identifiers_dropped",
+            "value": [],
+            "passed": true,
+            "detail": "Identifier columns are dropped before modeling."
+          },
+          {
+            "probe": "duplicate_overlap_across_split",
+            "value": 0,
+            "passed": true,
+            "detail": "Exact duplicate feature rows must not straddle the split."
+          },
+          {
+            "probe": "stratification_gap",
+            "value": 0.0042,
+            "passed": true,
+            "detail": "Train and hold-out positive rates must match within 0.03."
+          },
+          {
+            "probe": "suspicious_single_feature",
+            "value": {
+              "education_num": 0.7146
+            },
+            "passed": true,
+            "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+          },
+          {
+            "probe": "pipeline_fit_scope",
+            "value": 0.0,
+            "passed": true,
+            "detail": "Numeric imputation medians must equal training-only medians."
+          },
+          {
+            "probe": "holdout_access_count",
+            "value": 1,
+            "passed": true,
+            "detail": "Hold-out must be evaluated exactly once."
+          }
+        ],
+        "verdict": "go"
+      }
+    },
+    {
+      "agent": "critic",
+      "skill": "reporting-reproducibility",
+      "skill_sha256": "26bf3b5c86196f26b0e0b5d4cdc742cdf0504e6a21546acfcf969e13490662ba",
+      "verdict": "go",
+      "findings": [
+        "CV ROC-AUC 0.928 vs hold-out 0.932 (gap -0.004); a gap this size is expected sampling variation.",
+        "Winner margin over logistic regression: +0.019 ROC-AUC. The margin justifies the more complex model on this data.",
+        "Slice ROC-AUC by sex ranges 0.910-0.959 (gap 0.048).",
+        "Slice ROC-AUC by race ranges 0.908-0.964 (gap 0.056).",
+        "Brier score 0.087 vs dummy 0.180; lower is better, so probabilities carry real information beyond the base rate.",
+        "Limitation: Data are from 1994; the $50,000 threshold and labour market have changed.",
+        "Limitation: fnlwgt is a census sampling weight, not a person attribute, so it is dropped.",
+        "Limitation: Sex and race are predictors in this benchmark; subgroup metrics are reported and the model is not presented as fit for real decisions."
+      ],
+      "artifacts": {},
+      "data": {
+        "verdict_basis": {
+          "leakage_all_pass": true,
+          "holdout_access_count": 1
+        }
+      }
+    },
+    {
+      "agent": "reporter",
+      "skill": "reporting-reproducibility",
+      "skill_sha256": "26bf3b5c86196f26b0e0b5d4cdc742cdf0504e6a21546acfcf969e13490662ba",
+      "verdict": "go",
+      "findings": [
+        "Report written to reports/adult_report.md with all numbers formatted from evaluator artifacts."
+      ],
+      "artifacts": {
+        "report": "reports/adult_report.md"
+      },
+      "data": {}
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "train_rows": 712,
+  "numeric_summary": {
+    "Age": {
+      "median": 28.0,
+      "mean": 29.546463414634143,
+      "std": 14.968929736400126,
+      "missing_rate": 0.19382022471910113
+    },
+    "Fare": {
+      "median": 14.5,
+      "mean": 32.90291952247191,
+      "std": 50.0141583319553,
+      "missing_rate": 0.0
+    },
+    "SibSp": {
+      "median": 0.0,
+      "mean": 0.5308988764044944,
+      "std": 1.0864982815353765,
+      "missing_rate": 0.0
+    },
+    "Parch": {
+      "median": 0.0,
+      "mean": 0.3946629213483146,
+      "std": 0.7938757489579698,
+      "missing_rate": 0.0
+    }
+  },
+  "categorical_cardinality": {
+    "Pclass": 3,
+    "Sex": 2,
+    "Embarked": 3
+  }
+}

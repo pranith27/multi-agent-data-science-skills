@@ -1,0 +1,44 @@
+{
+  "train_rows": 39033,
+  "numeric_summary": {
+    "age": {
+      "median": 37.0,
+      "mean": 38.6485025491251,
+      "std": 13.72344503430916,
+      "missing_rate": 0.0
+    },
+    "education_num": {
+      "median": 10.0,
+      "mean": 10.0784720621013,
+      "std": 2.574512850849451,
+      "missing_rate": 0.0
+    },
+    "capital_gain": {
+      "median": 0.0,
+      "mean": 1089.0800860810084,
+      "std": 7500.69083258462,
+      "missing_rate": 0.0
+    },
+    "capital_loss": {
+      "median": 0.0,
+      "mean": 88.44354776727384,
+      "std": 404.7123572052675,
+      "missing_rate": 0.0
+    },
+    "hours_per_week": {
+      "median": 40.0,
+      "mean": 40.413521891732636,
+      "std": 12.380825982016109,
+      "missing_rate": 0.0
+    }
+  },
+  "categorical_cardinality": {
+    "workclass": 8,
+    "marital_status": 7,
+    "occupation": 14,
+    "relationship": 6,
+    "race": 5,
+    "sex": 2,
+    "native_country": 40
+  }
+}

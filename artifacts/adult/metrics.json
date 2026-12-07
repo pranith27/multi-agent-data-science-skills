@@ -1,0 +1,162 @@
+{
+  "winner": "hist_gradient_boosting",
+  "threshold": 0.5,
+  "holdout_access_count": 1,
+  "models": {
+    "dummy_prior": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.23603566670083018,
+      "accuracy": 0.7639643332991698,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "log_loss": 0.5465161157065322,
+      "brier": 0.18034066089673936,
+      "confusion_matrix": [
+        [
+          7454,
+          0
+        ],
+        [
+          2303,
+          0
+        ]
+      ],
+      "n": 9757,
+      "positive_rate": 0.23603566670083018,
+      "predicted_positive_rate": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.9133924719463339,
+      "pr_auc": 0.7759481583879025,
+      "accuracy": 0.8574356871989341,
+      "balanced_accuracy": 0.7757181665146463,
+      "precision": 0.7340862422997947,
+      "recall": 0.6209292227529309,
+      "f1": 0.672782874617737,
+      "log_loss": 0.3063598386575221,
+      "brier": 0.09828337220539658,
+      "confusion_matrix": [
+        [
+          6936,
+          518
+        ],
+        [
+          873,
+          1430
+        ]
+      ],
+      "n": 9757,
+      "positive_rate": 0.23603566670083018,
+      "predicted_positive_rate": 0.19965153223326843
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.9320244496247996,
+      "pr_auc": 0.8284783051767527,
+      "accuracy": 0.873219227221482,
+      "balanced_accuracy": 0.8000009844720218,
+      "precision": 0.7691919191919192,
+      "recall": 0.6613113330438558,
+      "f1": 0.7111837497081485,
+      "log_loss": 0.26904395883883137,
+      "brier": 0.08663863500665185,
+      "confusion_matrix": [
+        [
+          6997,
+          457
+        ],
+        [
+          780,
+          1523
+        ]
+      ],
+      "n": 9757,
+      "positive_rate": 0.23603566670083018,
+      "predicted_positive_rate": 0.20293122886133033
+    }
+  },
+  "bootstrap_ci_winner": {
+    "roc_auc_95ci": [
+      0.9269062074911054,
+      0.9367985741214934
+    ],
+    "f1_95ci": [
+      0.6962549557985845,
+      0.7268541521312479
+    ],
+    "resamples": 1000
+  },
+  "slices_winner": [
+    {
+      "slice_column": "sex",
+      "slice_value": "Female",
+      "n": 3223,
+      "positive_rate": 0.09897610921501707,
+      "accuracy": 0.9453924914675768,
+      "f1": 0.6933797909407665,
+      "roc_auc": 0.9589723827042151,
+      "recall": 0.6238244514106583
+    },
+    {
+      "slice_column": "sex",
+      "slice_value": "Male",
+      "n": 6534,
+      "positive_rate": 0.3036424854606673,
+      "accuracy": 0.837618610345883,
+      "f1": 0.7139390671339984,
+      "roc_auc": 0.9104736241581,
+      "recall": 0.6673387096774194
+    },
+    {
+      "slice_column": "race",
+      "slice_value": "Amer-Indian-Eskimo",
+      "n": 89,
+      "positive_rate": 0.1348314606741573,
+      "accuracy": 0.9325842696629213,
+      "f1": 0.7,
+      "roc_auc": 0.935064935064935,
+      "recall": 0.5833333333333334
+    },
+    {
+      "slice_column": "race",
+      "slice_value": "Asian-Pac-Islander",
+      "n": 285,
+      "positive_rate": 0.2596491228070175,
+      "accuracy": 0.8350877192982457,
+      "f1": 0.6967741935483871,
+      "roc_auc": 0.9075188933008839,
+      "recall": 0.7297297297297297
+    },
+    {
+      "slice_column": "race",
+      "slice_value": "Black",
+      "n": 930,
+      "positive_rate": 0.12258064516129032,
+      "accuracy": 0.9258064516129032,
+      "f1": 0.6600985221674877,
+      "roc_auc": 0.9639071637426901,
+      "recall": 0.5877192982456141
+    },
+    {
+      "slice_column": "race",
+      "slice_value": "Other",
+      "n": 77,
+      "positive_rate": 0.12987012987012986,
+      "accuracy": 0.8961038961038961,
+      "f1": 0.5555555555555556,
+      "roc_auc": 0.9522388059701493,
+      "recall": 0.5
+    },
+    {
+      "slice_column": "race",
+      "slice_value": "White",
+      "n": 8376,
+      "positive_rate": 0.2498806112702961,
+      "accuracy": 0.8678366762177651,
+      "f1": 0.715204527913558,
+      "roc_auc": 0.9285104794796233,
+      "recall": 0.6641184902054468
+    }
+  ]
+}

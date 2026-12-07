@@ -1,0 +1,142 @@
+{
+  "winner": "random_forest",
+  "threshold": 0.5,
+  "holdout_access_count": 1,
+  "models": {
+    "dummy_prior": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.3687150837988827,
+      "accuracy": 0.6312849162011173,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "log_loss": 0.6590274609327983,
+      "brier": 0.23312244024264756,
+      "confusion_matrix": [
+        [
+          113,
+          0
+        ],
+        [
+          66,
+          0
+        ]
+      ],
+      "n": 179,
+      "positive_rate": 0.3687150837988827,
+      "predicted_positive_rate": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.8762402788951463,
+      "pr_auc": 0.8838590287545959,
+      "accuracy": 0.8491620111731844,
+      "balanced_accuracy": 0.8364172700455886,
+      "precision": 0.8,
+      "recall": 0.7878787878787878,
+      "f1": 0.7938931297709924,
+      "log_loss": 0.3899600984790106,
+      "brier": 0.11691413594554861,
+      "confusion_matrix": [
+        [
+          100,
+          13
+        ],
+        [
+          14,
+          52
+        ]
+      ],
+      "n": 179,
+      "positive_rate": 0.3687150837988827,
+      "predicted_positive_rate": 0.36312849162011174
+    },
+    "random_forest": {
+      "roc_auc": 0.9132475194422097,
+      "pr_auc": 0.8954209510982118,
+      "accuracy": 0.8379888268156425,
+      "balanced_accuracy": 0.8086618396352909,
+      "precision": 0.8363636363636363,
+      "recall": 0.696969696969697,
+      "f1": 0.7603305785123967,
+      "log_loss": 0.35614988671890957,
+      "brier": 0.10959781157378168,
+      "confusion_matrix": [
+        [
+          104,
+          9
+        ],
+        [
+          20,
+          46
+        ]
+      ],
+      "n": 179,
+      "positive_rate": 0.3687150837988827,
+      "predicted_positive_rate": 0.30726256983240224
+    }
+  },
+  "bootstrap_ci_winner": {
+    "roc_auc_95ci": [
+      0.8595790234922861,
+      0.9554919234737056
+    ],
+    "f1_95ci": [
+      0.6607058625336927,
+      0.8421240601503759
+    ],
+    "resamples": 1000
+  },
+  "slices_winner": [
+    {
+      "slice_column": "Sex",
+      "slice_value": "female",
+      "n": 61,
+      "positive_rate": 0.7868852459016393,
+      "accuracy": 0.8524590163934426,
+      "f1": 0.9032258064516129,
+      "roc_auc": 0.953525641025641,
+      "recall": 0.875
+    },
+    {
+      "slice_column": "Sex",
+      "slice_value": "male",
+      "n": 118,
+      "positive_rate": 0.15254237288135594,
+      "accuracy": 0.8305084745762712,
+      "f1": 0.2857142857142857,
+      "roc_auc": 0.7644444444444445,
+      "recall": 0.2222222222222222
+    },
+    {
+      "slice_column": "Pclass",
+      "slice_value": "1",
+      "n": 41,
+      "positive_rate": 0.5853658536585366,
+      "accuracy": 0.7317073170731707,
+      "f1": 0.7755102040816326,
+      "roc_auc": 0.8602941176470588,
+      "recall": 0.7916666666666666
+    },
+    {
+      "slice_column": "Pclass",
+      "slice_value": "2",
+      "n": 36,
+      "positive_rate": 0.4722222222222222,
+      "accuracy": 0.9722222222222222,
+      "f1": 0.9696969696969697,
+      "roc_auc": 0.9411764705882353,
+      "recall": 0.9411764705882353
+    },
+    {
+      "slice_column": "Pclass",
+      "slice_value": "3",
+      "n": 102,
+      "positive_rate": 0.24509803921568626,
+      "accuracy": 0.8333333333333334,
+      "f1": 0.5641025641025641,
+      "roc_auc": 0.8888311688311689,
+      "recall": 0.44
+    }
+  ]
+}

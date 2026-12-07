@@ -1,0 +1,38 @@
+{
+  "phase": "pre",
+  "probes": [
+    {
+      "probe": "target_not_in_features",
+      "value": false,
+      "passed": true,
+      "detail": "Target column must not appear in the feature list."
+    },
+    {
+      "probe": "identifiers_dropped",
+      "value": [],
+      "passed": true,
+      "detail": "Identifier columns are dropped before modeling."
+    },
+    {
+      "probe": "duplicate_overlap_across_split",
+      "value": 0,
+      "passed": true,
+      "detail": "Exact duplicate feature rows must not straddle the split."
+    },
+    {
+      "probe": "stratification_gap",
+      "value": 0.0042,
+      "passed": true,
+      "detail": "Train and hold-out positive rates must match within 0.03."
+    },
+    {
+      "probe": "suspicious_single_feature",
+      "value": {
+        "education_num": 0.7146
+      },
+      "passed": true,
+      "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+    }
+  ],
+  "verdict": "go"
+}

@@ -1,0 +1,50 @@
+{
+  "phase": "post",
+  "probes": [
+    {
+      "probe": "target_not_in_features",
+      "value": false,
+      "passed": true,
+      "detail": "Target column must not appear in the feature list."
+    },
+    {
+      "probe": "identifiers_dropped",
+      "value": [],
+      "passed": true,
+      "detail": "Identifier columns are dropped before modeling."
+    },
+    {
+      "probe": "duplicate_overlap_across_split",
+      "value": 0,
+      "passed": true,
+      "detail": "Exact duplicate feature rows must not straddle the split."
+    },
+    {
+      "probe": "stratification_gap",
+      "value": 0.0189,
+      "passed": true,
+      "detail": "Train and hold-out positive rates must match within 0.03."
+    },
+    {
+      "probe": "suspicious_single_feature",
+      "value": {
+        "Fare": 0.6842
+      },
+      "passed": true,
+      "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+    },
+    {
+      "probe": "pipeline_fit_scope",
+      "value": 0.0,
+      "passed": true,
+      "detail": "Numeric imputation medians must equal training-only medians."
+    },
+    {
+      "probe": "holdout_access_count",
+      "value": 1,
+      "passed": true,
+      "detail": "Hold-out must be evaluated exactly once."
+    }
+  ],
+  "verdict": "go"
+}

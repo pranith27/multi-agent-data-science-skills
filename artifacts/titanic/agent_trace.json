@@ -1,0 +1,482 @@
+{
+  "dataset": "titanic",
+  "seed": 42,
+  "holdout_access_count": 1,
+  "trace": [
+    {
+      "agent": "planner",
+      "skill": "data-question-framing",
+      "skill_sha256": "aa435424eb4edd80adfc9f71cfe4a5f4fc0fd1717ba97237eddc3515856c75da",
+      "verdict": "go",
+      "findings": [
+        "Question fixed before data: Which passenger characteristics predict survival?",
+        "Primary metric fixed as roc_auc; threshold fixed at 0.5; baselines: dummy + logistic regression."
+      ],
+      "artifacts": {},
+      "data": {
+        "question": "Which passenger characteristics predict survival?",
+        "unit": "one row = one passenger on the RMS Titanic",
+        "target": "Survived",
+        "decision_use": "Historical analysis and methods teaching only. The ship sank in 1912; no real decision uses this model.",
+        "primary_metric": "roc_auc",
+        "secondary_metrics": [
+          "pr_auc",
+          "accuracy",
+          "balanced_accuracy",
+          "precision",
+          "recall",
+          "f1",
+          "log_loss",
+          "brier"
+        ],
+        "decision_threshold": 0.5,
+        "baselines_to_beat": [
+          "dummy_prior",
+          "logistic_regression"
+        ],
+        "post_outcome_columns": [],
+        "identifier_columns": [
+          "PassengerId"
+        ],
+        "known_limitations": [
+          "Only 891 rows, so hold-out metrics carry wide uncertainty.",
+          "Cabin is missing for most passengers, so deck information is sparse.",
+          "Survival depended on rescue operations and luck, which no feature records."
+        ]
+      }
+    },
+    {
+      "agent": "loader",
+      "skill": "data-loading-contract",
+      "skill_sha256": "478f07da977612b0bf9e73718a8d903308efc0f5e17e047163469ab09244e7b3",
+      "verdict": "go",
+      "findings": [
+        "Loaded 891 rows after removing 0 exact duplicates.",
+        "Stratified group split: 712 train / 179 hold-out, seed 42, identical feature rows kept on one side, before any fitting.",
+        "Target positive rate: 0.384."
+      ],
+      "artifacts": {
+        "data_profile": "data_profile.json"
+      },
+      "data": {
+        "raw_file": "data/raw/titanic.csv",
+        "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
+        "rows_raw": 891,
+        "exact_duplicates_removed": 0,
+        "rows_after_dedupe": 891,
+        "columns": [
+          "PassengerId",
+          "Survived",
+          "Pclass",
+          "Name",
+          "Sex",
+          "Age",
+          "SibSp",
+          "Parch",
+          "Ticket",
+          "Fare",
+          "Cabin",
+          "Embarked"
+        ],
+        "dtypes": {
+          "PassengerId": "int64",
+          "Survived": "int64",
+          "Pclass": "int64",
+          "Name": "object",
+          "Sex": "object",
+          "Age": "float64",
+          "SibSp": "int64",
+          "Parch": "int64",
+          "Ticket": "object",
+          "Fare": "float64",
+          "Cabin": "object",
+          "Embarked": "object"
+        },
+        "target_positive_rate": 0.3838383838383838,
+        "missing_by_column": {
+          "PassengerId": 0,
+          "Survived": 0,
+          "Pclass": 0,
+          "Name": 0,
+          "Sex": 0,
+          "Age": 177,
+          "SibSp": 0,
+          "Parch": 0,
+          "Ticket": 0,
+          "Fare": 0,
+          "Cabin": 687,
+          "Embarked": 2
+        },
+        "train_rows": 712,
+        "holdout_rows": 179,
+        "split": "stratified group 80/20, seed 42, identical feature rows kept on one side, before any fitted statistic",
+        "source": "Kaggle Titanic competition training file (891 passengers), mirrored at github.com/datasciencedojo/datasets",
+        "license": "Public benchmark dataset distributed for education and competition use; original passenger records are historical."
+      }
+    },
+    {
+      "agent": "eda_profiler",
+      "skill": "eda-profiler",
+      "skill_sha256": "d1c9e0647bb25320b85ef554d256a7a8272c4576a52561727e0b17bd35ba0a5b",
+      "verdict": "go",
+      "findings": [
+        "EDA used training rows only; hold-out rows were not inspected.",
+        "Columns with >5% missing (train): Age (19%), Cabin (76%)",
+        "Positive rate by Sex: female=0.73, male=0.20",
+        "Positive rate by Pclass: 1=0.64, 2=0.47, 3=0.24"
+      ],
+      "artifacts": {
+        "eda_missingness": "eda_missingness.png",
+        "eda_target_by_Sex": "eda_target_by_Sex.png",
+        "eda_target_by_Pclass": "eda_target_by_Pclass.png",
+        "eda_distributions": "eda_distributions.png",
+        "eda_profile": "eda_profile.json"
+      },
+      "data": {
+        "train_rows": 712,
+        "numeric_summary": {
+          "Age": {
+            "median": 28.0,
+            "mean": 29.546463414634143,
+            "std": 14.968929736400126,
+            "missing_rate": 0.19382022471910113
+          },
+          "Fare": {
+            "median": 14.5,
+            "mean": 32.90291952247191,
+            "std": 50.0141583319553,
+            "missing_rate": 0.0
+          },
+          "SibSp": {
+            "median": 0.0,
+            "mean": 0.5308988764044944,
+            "std": 1.0864982815353765,
+            "missing_rate": 0.0
+          },
+          "Parch": {
+            "median": 0.0,
+            "mean": 0.3946629213483146,
+            "std": 0.7938757489579698,
+            "missing_rate": 0.0
+          }
+        },
+        "categorical_cardinality": {
+          "Pclass": 3,
+          "Sex": 2,
+          "Embarked": 3
+        }
+      }
+    },
+    {
+      "agent": "leakage_adversary",
+      "skill": "leakage-adversary",
+      "skill_sha256": "61d37382ce5214ee0c5e84db85797149193494fbee77bd5c7f38b61c5a09f61a",
+      "verdict": "go",
+      "findings": [
+        "target_not_in_features: PASS (False)",
+        "identifiers_dropped: PASS ([])",
+        "duplicate_overlap_across_split: PASS (0)",
+        "stratification_gap: PASS (0.0189)",
+        "suspicious_single_feature: PASS ({'Fare': 0.6842})"
+      ],
+      "artifacts": {
+        "leakage_report_pre": "leakage_report_pre.json"
+      },
+      "data": {
+        "phase": "pre",
+        "probes": [
+          {
+            "probe": "target_not_in_features",
+            "value": false,
+            "passed": true,
+            "detail": "Target column must not appear in the feature list."
+          },
+          {
+            "probe": "identifiers_dropped",
+            "value": [],
+            "passed": true,
+            "detail": "Identifier columns are dropped before modeling."
+          },
+          {
+            "probe": "duplicate_overlap_across_split",
+            "value": 0,
+            "passed": true,
+            "detail": "Exact duplicate feature rows must not straddle the split."
+          },
+          {
+            "probe": "stratification_gap",
+            "value": 0.0189,
+            "passed": true,
+            "detail": "Train and hold-out positive rates must match within 0.03."
+          },
+          {
+            "probe": "suspicious_single_feature",
+            "value": {
+              "Fare": 0.6842
+            },
+            "passed": true,
+            "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+          }
+        ],
+        "verdict": "go"
+      }
+    },
+    {
+      "agent": "feature_engineering",
+      "skill": "cleaning-feature-engineering",
+      "skill_sha256": "813dcef17574769744e804a868b7ab3222e78a1299fd369a61324895405224d7",
+      "verdict": "go",
+      "findings": [
+        "8 numeric + 6 categorical features enter the ColumnTransformer.",
+        "Drops with reasons: PassengerId (identifier; would let a model memorise rows); Name (source for Title extraction, then dropped); Ticket (high-cardinality identifier-like text); Cabin (source for CabinDeck/HasCabin, then dropped)",
+        "All learned statistics live inside the Pipeline; nothing was fitted on the full dataset."
+      ],
+      "artifacts": {},
+      "data": {
+        "numeric_features": [
+          "Age",
+          "Fare",
+          "SibSp",
+          "Parch",
+          "FamilySize",
+          "FarePerPerson",
+          "IsAlone",
+          "HasCabin"
+        ],
+        "categorical_features": [
+          "Pclass",
+          "Sex",
+          "Embarked",
+          "Title",
+          "CabinDeck",
+          "AgeGroup"
+        ],
+        "dropped_columns": {
+          "PassengerId": "identifier; would let a model memorise rows",
+          "Name": "source for Title extraction, then dropped",
+          "Ticket": "high-cardinality identifier-like text",
+          "Cabin": "source for CabinDeck/HasCabin, then dropped"
+        },
+        "design": "Row-wise derivations are stateless transformers; imputation, encoding, rare-level grouping, and scaling are fitted inside the sklearn Pipeline on training folds only."
+      }
+    },
+    {
+      "agent": "modeling",
+      "skill": "baseline-modeling",
+      "skill_sha256": "916317cc88602ce12091773b8f07f436f77062bede1fea02458aa805150b74f4",
+      "verdict": "go",
+      "findings": [
+        "Cross-validation (5-fold, train only) selected random_forest with ROC-AUC 0.866 +/- 0.030.",
+        "Dummy baseline CV ROC-AUC: 0.500.",
+        "Winner refitted on the full training split and frozen; no tuning after this point."
+      ],
+      "artifacts": {
+        "cv_results": "cv_results.csv",
+        "model": "model_winner.joblib"
+      },
+      "data": {
+        "winner": "random_forest",
+        "cv_results": [
+          {
+            "model": "dummy_prior",
+            "cv_roc_auc_mean": 0.5,
+            "cv_roc_auc_std": 0.0,
+            "cv_f1_mean": 0.0,
+            "cv_f1_std": 0.0,
+            "cv_balanced_accuracy_mean": 0.5,
+            "cv_balanced_accuracy_std": 0.0
+          },
+          {
+            "model": "logistic_regression",
+            "cv_roc_auc_mean": 0.8588606847697756,
+            "cv_roc_auc_std": 0.022561927853238427,
+            "cv_f1_mean": 0.7631132383131055,
+            "cv_f1_std": 0.026666168020607665,
+            "cv_balanced_accuracy_mean": 0.8063404985818778,
+            "cv_balanced_accuracy_std": 0.02161675398844132
+          },
+          {
+            "model": "random_forest",
+            "cv_roc_auc_mean": 0.8658563693359931,
+            "cv_roc_auc_std": 0.02993742169259687,
+            "cv_f1_mean": 0.7726784202153538,
+            "cv_f1_std": 0.05224079990417609,
+            "cv_balanced_accuracy_mean": 0.81555605314226,
+            "cv_balanced_accuracy_std": 0.04050007714487531
+          },
+          {
+            "model": "hist_gradient_boosting",
+            "cv_roc_auc_mean": 0.8559707690428693,
+            "cv_roc_auc_std": 0.041955747435703315,
+            "cv_f1_mean": 0.7432972542383667,
+            "cv_f1_std": 0.04872980789932848,
+            "cv_balanced_accuracy_mean": 0.7920488132557099,
+            "cv_balanced_accuracy_std": 0.03799893831831044
+          }
+        ]
+      }
+    },
+    {
+      "agent": "evaluator",
+      "skill": "evaluation-validation",
+      "skill_sha256": "7513c2433ac0c7f130f95772200a80f916c3b3b23b5369c72062b3c77960dd39",
+      "verdict": "go",
+      "findings": [
+        "Hold-out evaluated once (access count = 1).",
+        "random_forest: ROC-AUC 0.913 (95% CI 0.860-0.955), F1 0.760, accuracy 0.838, balanced accuracy 0.809.",
+        "Logistic baseline ROC-AUC 0.876; dummy 0.500."
+      ],
+      "artifacts": {
+        "metrics": "metrics.json",
+        "metrics_csv": "metrics.csv",
+        "predictions": "predictions_holdout.csv",
+        "confusion_matrix": "confusion_matrix.png",
+        "roc_curve": "roc_curve.png",
+        "pr_curve": "pr_curve.png",
+        "calibration": "calibration.png",
+        "feature_importance": "feature_importance.png"
+      },
+      "data": {
+        "winner_metrics": {
+          "roc_auc": 0.9132475194422097,
+          "pr_auc": 0.8954209510982118,
+          "accuracy": 0.8379888268156425,
+          "balanced_accuracy": 0.8086618396352909,
+          "precision": 0.8363636363636363,
+          "recall": 0.696969696969697,
+          "f1": 0.7603305785123967,
+          "log_loss": 0.35614988671890957,
+          "brier": 0.10959781157378168,
+          "confusion_matrix": [
+            [
+              104,
+              9
+            ],
+            [
+              20,
+              46
+            ]
+          ],
+          "n": 179,
+          "positive_rate": 0.3687150837988827,
+          "predicted_positive_rate": 0.30726256983240224
+        },
+        "bootstrap_ci": {
+          "roc_auc_95ci": [
+            0.8595790234922861,
+            0.9554919234737056
+          ],
+          "f1_95ci": [
+            0.6607058625336927,
+            0.8421240601503759
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    {
+      "agent": "leakage_adversary",
+      "skill": "leakage-adversary",
+      "skill_sha256": "61d37382ce5214ee0c5e84db85797149193494fbee77bd5c7f38b61c5a09f61a",
+      "verdict": "go",
+      "findings": [
+        "target_not_in_features: PASS (False)",
+        "identifiers_dropped: PASS ([])",
+        "duplicate_overlap_across_split: PASS (0)",
+        "stratification_gap: PASS (0.0189)",
+        "suspicious_single_feature: PASS ({'Fare': 0.6842})",
+        "pipeline_fit_scope: PASS (0.0)",
+        "holdout_access_count: PASS (1)"
+      ],
+      "artifacts": {
+        "leakage_report_post": "leakage_report_post.json"
+      },
+      "data": {
+        "phase": "post",
+        "probes": [
+          {
+            "probe": "target_not_in_features",
+            "value": false,
+            "passed": true,
+            "detail": "Target column must not appear in the feature list."
+          },
+          {
+            "probe": "identifiers_dropped",
+            "value": [],
+            "passed": true,
+            "detail": "Identifier columns are dropped before modeling."
+          },
+          {
+            "probe": "duplicate_overlap_across_split",
+            "value": 0,
+            "passed": true,
+            "detail": "Exact duplicate feature rows must not straddle the split."
+          },
+          {
+            "probe": "stratification_gap",
+            "value": 0.0189,
+            "passed": true,
+            "detail": "Train and hold-out positive rates must match within 0.03."
+          },
+          {
+            "probe": "suspicious_single_feature",
+            "value": {
+              "Fare": 0.6842
+            },
+            "passed": true,
+            "detail": "No single numeric feature may reach train ROC-AUC > 0.95."
+          },
+          {
+            "probe": "pipeline_fit_scope",
+            "value": 0.0,
+            "passed": true,
+            "detail": "Numeric imputation medians must equal training-only medians."
+          },
+          {
+            "probe": "holdout_access_count",
+            "value": 1,
+            "passed": true,
+            "detail": "Hold-out must be evaluated exactly once."
+          }
+        ],
+        "verdict": "go"
+      }
+    },
+    {
+      "agent": "critic",
+      "skill": "reporting-reproducibility",
+      "skill_sha256": "26bf3b5c86196f26b0e0b5d4cdc742cdf0504e6a21546acfcf969e13490662ba",
+      "verdict": "go",
+      "findings": [
+        "CV ROC-AUC 0.866 vs hold-out 0.913 (gap -0.047); a gap this size is expected sampling variation.",
+        "Winner margin over logistic regression: +0.037 ROC-AUC. The margin justifies the more complex model on this data.",
+        "Slice ROC-AUC by Sex ranges 0.764-0.954 (gap 0.189).",
+        "Slice ROC-AUC by Pclass ranges 0.860-0.941 (gap 0.081).",
+        "Brier score 0.110 vs dummy 0.233; lower is better, so probabilities carry real information beyond the base rate.",
+        "Limitation: Only 891 rows, so hold-out metrics carry wide uncertainty.",
+        "Limitation: Cabin is missing for most passengers, so deck information is sparse.",
+        "Limitation: Survival depended on rescue operations and luck, which no feature records."
+      ],
+      "artifacts": {},
+      "data": {
+        "verdict_basis": {
+          "leakage_all_pass": true,
+          "holdout_access_count": 1
+        }
+      }
+    },
+    {
+      "agent": "reporter",
+      "skill": "reporting-reproducibility",
+      "skill_sha256": "26bf3b5c86196f26b0e0b5d4cdc742cdf0504e6a21546acfcf969e13490662ba",
+      "verdict": "go",
+      "findings": [
+        "Report written to reports/titanic_report.md with all numbers formatted from evaluator artifacts."
+      ],
+      "artifacts": {
+        "report": "reports/titanic_report.md"
+      },
+      "data": {}
+    }
+  ]
+}

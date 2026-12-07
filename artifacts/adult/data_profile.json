@@ -1,0 +1,71 @@
+{
+  "raw_files": [
+    "data/raw/adult.data",
+    "data/raw/adult.test"
+  ],
+  "sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+  },
+  "rows_raw": 48842,
+  "note": "adult.data and adult.test are combined, then split stratified by this project; exact duplicates are removed before the split.",
+  "exact_duplicates_removed": 52,
+  "rows_after_dedupe": 48790,
+  "columns": [
+    "age",
+    "workclass",
+    "fnlwgt",
+    "education",
+    "education_num",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week",
+    "native_country",
+    "income"
+  ],
+  "dtypes": {
+    "age": "int64",
+    "workclass": "object",
+    "fnlwgt": "int64",
+    "education": "object",
+    "education_num": "int64",
+    "marital_status": "object",
+    "occupation": "object",
+    "relationship": "object",
+    "race": "object",
+    "sex": "object",
+    "capital_gain": "int64",
+    "capital_loss": "int64",
+    "hours_per_week": "int64",
+    "native_country": "object",
+    "income": "object"
+  },
+  "target_positive_rate": 0.23941381430621028,
+  "missing_by_column": {
+    "age": 0,
+    "workclass": 2795,
+    "fnlwgt": 0,
+    "education": 0,
+    "education_num": 0,
+    "marital_status": 0,
+    "occupation": 2805,
+    "relationship": 0,
+    "race": 0,
+    "sex": 0,
+    "capital_gain": 0,
+    "capital_loss": 0,
+    "hours_per_week": 0,
+    "native_country": 856,
+    "income": 0
+  },
+  "train_rows": 39033,
+  "holdout_rows": 9757,
+  "split": "stratified group 80/20, seed 42, identical feature rows kept on one side, before any fitted statistic",
+  "source": "UCI Machine Learning Repository, Adult dataset (Becker & Kohavi, 1996), adult.data + adult.test combined",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0). Citation: Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20"
+}
