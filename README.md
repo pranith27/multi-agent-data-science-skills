@@ -10,7 +10,7 @@ and an explanation video.
 
 **Repository:** https://github.com/pranith27/multi-agent-data-science-skills
 
-**Video:** [video/multi_agent_data_science_explanation.mp4](video/multi_agent_data_science_explanation.mp4)
+**Video:** https://youtu.be/4uE5behdHKk
 
 (script: [video/video_script.md](video/video_script.md))
 
