@@ -7,9 +7,13 @@ with no reward hacking, and submit a public GitHub URL with all artifacts
 and an explanation video.
 
 **Submission website:** https://pranith27.github.io/multi-agent-data-science-skills/
+
 **Repository:** https://github.com/pranith27/multi-agent-data-science-skills
+
 **Video:** [video/multi_agent_data_science_explanation.mp4](video/multi_agent_data_science_explanation.mp4)
+
 (script: [video/video_script.md](video/video_script.md))
+
 **Final report:** [reports/final_report.md](reports/final_report.md)
 ([PDF](reports/final_report.pdf))
 
